@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+:root{
+  --sage:#5BAF8E;
+  --sage-muted:#4A9B7F;
+  --sage-soft:rgba(91,175,142,0.08);
+  --sage-border:rgba(91,175,142,0.18);
+  --sage-text:#3D8B6E;
+  --amber:#C4956A;
+  --amber-soft:rgba(196,149,106,0.08);
+  --red-soft:rgba(200,90,80,0.06);
+  --blue:#6B9EC4;
+  --blue-soft:rgba(107,158,196,0.08);
+  --text:#1C1F23;
+  --text2:#7A7F87;
+  --text3:#ADB3BC;
+  --bg:#FFFFFF;
+  --bg2:#F7F8F9;
+  --divider:rgba(0,0,0,0.05);
+  --radius:14px;
+  --radius-sm:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:#DDDBD8;display:flex;justify-content:center;
+  min-height:100vh;padding:16px 0;
+  -webkit-font-smoothing:antialiased;
+  font-optical-sizing:auto;
+}
+.phone{
+  width:375px;height:812px;border-radius:44px;
+  overflow:hidden;position:relative;
+  box-shadow:0 25px 60px rgba(0,0,0,0.18),0 8px 20px rgba(0,0,0,0.06);
+  background:var(--bg);display:flex;flex-direction:column;
+}
+
+/* Header */
+.header{
+  padding:14px 24px 10px;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0;z-index:100;
+  background:var(--bg);position:relative;
+}
+.h-avatar{
+  width:32px;height:32px;border-radius:50%;cursor:pointer;
+  overflow:hidden;transition:opacity 0.15s;
+}
+.h-avatar:active{opacity:0.7;}
+.h-avatar img{width:100%;height:100%;object-fit:cover;}
+.h-logo{
+  font-size:14px;font-weight:600;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--text3);
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.h-bell{
+  width:32px;height:32px;border-radius:50%;border:none;background:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;color:var(--text3);
+}
+.h-bell svg{width:18px;height:18px;}
+.h-bell-dot{position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--sage);}
+
+/* Tabs */
+.tab-content{flex:1;overflow:hidden;position:relative;}
+.tab-panel{
+  position:absolute;inset:0;overflow-y:auto;
+  -ms-overflow-style:none;scrollbar-width:none;
+  opacity:0;pointer-events:none;transition:opacity 0.2s;
+}
+.tab-panel::-webkit-scrollbar{display:none;}
+.tab-panel.active{opacity:1;pointer-events:all;}
+
+/* Bottom Nav */
+.bottom-nav{
+  height:64px;padding:0 12px 8px;
+  display:flex;align-items:center;justify-content:space-around;
+  background:var(--bg);border-top:0.5px solid var(--divider);
+  flex-shrink:0;z-index:100;
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:4px 10px;cursor:pointer;background:none;border:none;
+  font-family:inherit;-webkit-tap-highlight-color:transparent;
+}
+.nav-item svg{width:20px;height:20px;color:var(--text3);transition:color 0.15s;}
+.nav-item span{font-size:9px;font-weight:500;color:var(--text3);letter-spacing:0.02em;transition:color 0.15s;}
+.nav-item.active svg{color:var(--text);}
+.nav-item.active span{color:var(--text);font-weight:600;}
+.nav-item.chat-nav .chat-dot{
+  position:absolute;top:2px;right:8px;width:5px;height:5px;
+  border-radius:50%;background:var(--sage);
+}
+
+/* ===== TODAY ===== */
+.today-scroll{padding:0 24px 32px;}
+
+/* Score block */
+.score-block{
+  padding:20px 0 0;text-align:center;
+}
+.score-number{
+  font-size:72px;font-weight:200;color:var(--text);
+  letter-spacing:-0.04em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.score-max{
+  font-size:16px;font-weight:300;color:var(--text3);
+  margin-left:2px;vertical-align:super;
+}
+.score-label{
+  font-size:10px;font-weight:500;color:var(--text3);
+  text-transform:uppercase;letter-spacing:0.12em;
+  margin-top:6px;
+}
+.score-delta{
+  font-size:11px;font-weight:400;color:var(--sage-text);
+  margin-top:6px;letter-spacing:0.01em;
+}
+
+/* Day scrubber */
+.day-scrubber{
+  display:flex;justify-content:center;gap:4px;
+  margin:20px 0 16px;
+}
+.day-scrub{
+  width:36px;text-align:center;padding:6px 0 8px;
+  background:none;border:none;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:400;
+  color:var(--text3);letter-spacing:0.01em;
+  position:relative;transition:color 0.15s;
+}
+.day-scrub:hover{color:var(--text2);}
+.day-scrub.active{color:var(--text);font-weight:600;}
+.day-scrub.active::after{
+  content:'';position:absolute;bottom:0;left:50%;
+  transform:translateX(-50%);width:4px;height:4px;
+  border-radius:50%;background:var(--sage);
+}
+.day-scrub.future{opacity:0.25;pointer-events:none;}
+
+/* Intraday chart */
+.chart-wrap{
+  position:relative;height:160px;margin:0 -8px 8px;
+}
+.chart-wrap svg{width:100%;height:160px;display:block;}
+/* Zones */
+.z-optimal{fill:rgba(91,175,142,0.04);}
+.z-caution{fill:rgba(196,149,106,0.03);}
+/* Line & area */
+.c-area{fill:url(#cGrad);}
+.c-line{fill:none;stroke:var(--sage);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+/* Event chips */
+.ev-chip{cursor:default;}
+.ev-chip-bg{fill:var(--bg);stroke:var(--divider);stroke-width:0.5;}
+.ev-chip-icon{fill:none;stroke:var(--text3);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;}
+/* Live dot */
+.live-ring{fill:none;stroke:var(--sage);stroke-width:1.5;opacity:0.3;}
+.live-dot{fill:var(--sage);}
+/* Time axis */
+.t-label{font-size:8px;fill:var(--text3);font-family:Inter,sans-serif;font-weight:400;}
+/* Target rules */
+.target-rule{stroke:var(--divider);stroke-width:0.5;stroke-dasharray:3,3;}
+.target-label{font-size:7px;fill:var(--text3);font-family:Inter,sans-serif;font-weight:400;}
+
+.chart-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:4px 8px 0;
+}
+.chart-footer-left{font-size:10px;color:var(--text3);font-weight:400;}
+.chart-footer-right{font-size:10px;color:var(--sage-text);font-weight:500;cursor:pointer;}
+
+/* Coach link row */
+.coach-link{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 0;margin:16px 0;
+  border-left:2px solid var(--sage-border);
+  padding-left:14px;
+  cursor:pointer;transition:background 0.1s;
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+.coach-link:hover{background:var(--sage-soft);}
+.coach-link-av{width:24px;height:24px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.coach-link-av img{width:100%;height:100%;object-fit:cover;}
+.coach-link-text{font-size:12px;color:var(--text2);font-weight:400;flex:1;}
+.coach-link-arrow{color:var(--text3);}
+.coach-link-arrow svg{width:14px;height:14px;}
+
+/* Section */
+.section{margin-bottom:28px;}
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:4px;
+}
+.section-title{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-0.01em;}
+.section-sub{font-size:11px;color:var(--text3);font-weight:400;margin-left:6px;}
+.section-link{font-size:11px;color:var(--sage-text);font-weight:500;cursor:pointer;}
+
+.coach-rationale{
+  font-size:12px;color:var(--text2);font-weight:300;font-style:italic;
+  line-height:1.55;padding:6px 0 12px;
+}
+
+/* Meal list */
+.meal-list{display:flex;flex-direction:column;}
+.meal-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 0;border-bottom:0.5px solid var(--divider);
+  cursor:pointer;transition:opacity 0.1s;
+}
+.meal-item:last-child{border-bottom:none;}
+.meal-item:active{opacity:0.7;}
+.meal-img{
+  width:52px;height:52px;border-radius:var(--radius-sm);
+  background-size:cover;background-position:center;flex-shrink:0;
+}
+.meal-info{flex:1;min-width:0;}
+.meal-time{font-size:10px;font-weight:400;color:var(--text3);letter-spacing:0.02em;}
+.meal-name{font-size:13px;font-weight:500;color:var(--text);margin-top:2px;line-height:1.3;}
+.meal-macros{font-size:10px;font-weight:300;color:var(--text3);margin-top:3px;letter-spacing:0.01em;}
+.meal-check{
+  width:24px;height:24px;border-radius:50%;
+  border:1.5px solid var(--divider);background:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.15s;flex-shrink:0;
+}
+.meal-check svg{width:12px;height:12px;color:white;opacity:0;}
+.meal-check.done{border-color:var(--sage);background:var(--sage);}
+.meal-check.done svg{opacity:1;}
+
+/* Workout */
+.workout-card{
+  border-radius:var(--radius);overflow:hidden;
+  background:#1C1F23;color:white;cursor:pointer;
+  transition:transform 0.15s;
+}
+.workout-card:hover{transform:scale(0.99);}
+.workout-card-img{
+  height:140px;position:relative;overflow:hidden;
+  background-size:cover;background-position:center;
+}
+.workout-card-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,#1C1F23 6%,rgba(28,31,35,0.3) 55%,transparent 100%);
+}
+.workout-card-play{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+}
+.workout-card-play svg{width:16px;height:16px;color:white;margin-left:1px;}
+.workout-card-info{position:absolute;bottom:0;left:0;right:0;padding:12px 16px;}
+.workout-card-tag{
+  font-size:9px;font-weight:500;color:rgba(255,255,255,0.5);
+  text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;
+}
+.workout-card-title{font-size:15px;font-weight:600;letter-spacing:-0.01em;}
+.workout-card-meta{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;font-weight:400;}
+.workout-card-bottom{
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;
+}
+.workout-card-detail{font-size:10px;color:rgba(255,255,255,0.35);font-weight:400;}
+.workout-start{
+  padding:7px 20px;border-radius:100px;border:none;
+  background:var(--sage);color:white;
+  font-size:11px;font-weight:600;font-family:inherit;cursor:pointer;
+  transition:background 0.15s;letter-spacing:0.01em;
+}
+.workout-start:hover{background:var(--sage-muted);}
+
+/* Your Foods */
+.foods-note{font-size:10px;color:var(--text3);font-weight:400;font-style:italic;margin-bottom:10px;}
+.foods-row{
+  display:flex;gap:12px;overflow-x:auto;padding:2px 0 4px;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.foods-row::-webkit-scrollbar{display:none;}
+.food-card{flex-shrink:0;width:80px;cursor:pointer;transition:opacity 0.15s;}
+.food-card:active{opacity:0.7;}
+.food-card-img{
+  width:80px;height:64px;border-radius:var(--radius-sm);
+  background-size:cover;background-position:center;margin-bottom:6px;
+}
+.food-card-name{font-size:10px;font-weight:500;color:var(--text);text-align:center;line-height:1.3;}
+
+/* ===== CHAT ===== */
+.chat-panel{display:flex;flex-direction:column;height:100%;}
+/* Thread header */
+.thread-header{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 24px;border-bottom:0.5px solid var(--divider);
+  flex-shrink:0;
+}
+.th-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.th-avatar img{width:100%;height:100%;object-fit:cover;}
+.th-info{flex:1;}
+.th-name{font-size:14px;font-weight:600;color:var(--text);}
+.th-sub{font-size:10px;color:var(--text3);font-weight:400;margin-top:1px;}
+
+.messages{
+  flex:1;overflow-y:auto;padding:16px 20px;
+  display:flex;flex-direction:column;gap:12px;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.messages::-webkit-scrollbar{display:none;}
+.msg-label{font-size:9px;font-weight:500;color:var(--text3);letter-spacing:0.02em;margin-bottom:-6px;}
+.msg-label.ai-label{color:var(--sage-text);}
+.msg-time{font-size:9px;color:var(--text3);text-align:center;font-weight:400;padding:4px 0;}
+
+.msg{display:flex;gap:8px;max-width:82%;}
+.msg-in{align-self:flex-start;}
+.msg-out{align-self:flex-end;flex-direction:row-reverse;}
+.msg-av{width:22px;height:22px;border-radius:50%;overflow:hidden;flex-shrink:0;margin-top:2px;}
+.msg-av img{width:100%;height:100%;object-fit:cover;}
+.msg-bubble{border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.55;font-weight:400;}
+.msg-in .msg-bubble{background:var(--bg2);color:var(--text);border-bottom-left-radius:4px;}
+.msg-in.ai .msg-bubble{background:var(--sage-soft);border-bottom-left-radius:4px;}
+.msg-out .msg-bubble{background:var(--text);color:white;border-bottom-right-radius:4px;}
+
+/* Rich cards in chat */
+.chat-rich{
+  background:var(--bg2);border-radius:var(--radius-sm);
+  overflow:hidden;margin:2px 0;
+}
+.chat-rich-img{
+  height:80px;background-size:cover;background-position:center;
+  position:relative;
+}
+.chat-rich-body{padding:10px 12px;}
+.chat-rich-title{font-size:12px;font-weight:600;color:var(--text);}
+.chat-rich-meta{font-size:10px;color:var(--text3);margin-top:2px;font-weight:400;}
+
+.chat-chips{display:flex;gap:6px;margin:4px 0 0;}
+.chat-chip{
+  padding:6px 12px;border-radius:100px;
+  border:1px solid var(--divider);background:var(--bg);
+  font-size:11px;font-weight:400;color:var(--text2);
+  cursor:pointer;font-family:inherit;transition:all 0.15s;
+}
+.chat-chip:hover{border-color:var(--sage-border);color:var(--sage-text);}
+
+.chat-input-bar{
+  padding:8px 16px 4px;display:flex;gap:8px;align-items:center;
+  flex-shrink:0;border-top:0.5px solid var(--divider);
+}
+.chat-input{
+  flex:1;padding:10px 16px;border-radius:100px;
+  border:1px solid var(--divider);background:var(--bg);
+  font-size:13px;font-family:inherit;color:var(--text);
+  outline:none;transition:border-color 0.15s;font-weight:400;
+}
+.chat-input:focus{border-color:var(--sage-border);}
+.chat-input::placeholder{color:var(--text3);font-weight:300;}
+.chat-send{
+  width:34px;height:34px;border-radius:50%;border:none;
+  background:var(--sage);color:white;display:flex;
+  align-items:center;justify-content:center;
+  cursor:pointer;transition:background 0.15s;flex-shrink:0;
+}
+.chat-send:hover{background:var(--sage-muted);}
+.chat-send svg{width:14px;height:14px;}
+
+/* ===== PROTOCOL (Plan) ===== */
+.program-scroll{padding:0 24px 32px;}
+.program-title{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-0.01em;margin:16px 0 14px;}
+.program-item{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 0;border-bottom:0.5px solid var(--divider);
+  cursor:pointer;transition:opacity 0.1s;
+}
+.program-item:active{opacity:0.7;}
+.program-icon{
+  width:36px;height:36px;border-radius:10px;background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.program-icon svg{width:18px;height:18px;color:var(--text2);}
+.program-info{flex:1;}
+.program-name{font-size:13px;font-weight:500;color:var(--text);}
+.program-desc{font-size:10px;color:var(--text3);margin-top:1px;font-weight:400;}
+.program-tag{font-size:9px;font-weight:500;padding:4px 10px;border-radius:100px;flex-shrink:0;}
+.program-arrow{color:var(--text3);}
+.program-arrow svg{width:14px;height:14px;}
+.program-locked{opacity:0.4;}
+.program-divider{
+  font-size:9px;font-weight:500;color:var(--text3);
+  text-transform:uppercase;letter-spacing:0.12em;
+  padding:20px 0 4px;
+}
+
+/* ===== PROGRESS ===== */
+.progress-scroll{padding:0 24px 32px;}
+.progress-title{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-0.01em;margin:16px 0 14px;}
+
+.rank-bar-wrap{margin-bottom:20px;}
+.rank-label{font-size:10px;font-weight:400;color:var(--text3);margin-bottom:8px;}
+.rank-bar{height:4px;border-radius:2px;background:linear-gradient(90deg,#C4956A,#D4A87A,var(--sage));position:relative;margin-bottom:6px;}
+.rank-marker{position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--text);border:3px solid white;box-shadow:0 1px 3px rgba(0,0,0,0.15);transform:translateX(-50%);}
+.rank-labels{display:flex;justify-content:space-between;font-size:8px;font-weight:400;color:var(--text3);}
+.rank-result{font-size:12px;font-weight:500;color:var(--text);margin-top:10px;}
+
+.metric-card{
+  padding:14px 0;border-bottom:0.5px solid var(--divider);
+  cursor:pointer;transition:opacity 0.1s;
+}
+.metric-card:active{opacity:0.7;}
+.metric-top{display:flex;align-items:flex-start;gap:12px;}
+.metric-icon{
+  width:32px;height:32px;border-radius:8px;background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.metric-icon svg{width:16px;height:16px;color:var(--text2);}
+.metric-info{flex:1;}
+.metric-headline{font-size:12px;font-weight:500;color:var(--text);}
+.metric-why{font-size:10px;color:var(--text3);font-weight:300;margin-top:2px;line-height:1.4;}
+.metric-right{text-align:right;flex-shrink:0;}
+.metric-number{font-size:20px;font-weight:300;color:var(--text);letter-spacing:-0.02em;line-height:1;}
+.metric-unit{font-size:8px;font-weight:400;color:var(--text3);}
+.metric-trend{height:28px;margin-top:6px;}
+.metric-trend svg{width:100%;height:28px;}
+.mt-line{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.mt-area{opacity:0.04;}
+
+/* Coach notes at bottom */
+.coach-notes-section{margin-top:8px;}
+.cn-header{
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.cn-av{width:20px;height:20px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.cn-av img{width:100%;height:100%;object-fit:cover;}
+.cn-title{font-size:11px;font-weight:500;color:var(--text);}
+.cn-note{
+  padding:12px 0 12px 14px;
+  border-left:2px solid var(--sage-border);
+  font-size:12px;color:var(--text2);font-weight:300;line-height:1.55;
+  margin-bottom:8px;
+}
+.cn-note-meta{font-size:9px;color:var(--text3);margin-top:4px;font-weight:400;}
+
+.upcoming-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:0.5px solid var(--divider);
+}
+.upcoming-row:last-child{border-bottom:none;}
+.ur-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ur-icon svg{width:14px;height:14px;}
+.ur-info{flex:1;}
+.ur-title{font-size:12px;font-weight:500;color:var(--text);}
+.ur-date{font-size:10px;color:var(--text3);font-weight:300;}
+.ur-tag{font-size:9px;font-weight:500;padding:3px 8px;border-radius:100px;flex-shrink:0;}
+
+/* ===== MORE ===== */
+.more-scroll{padding:0 24px 32px;}
+.more-title{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-0.01em;margin:16px 0 8px;}
+.more-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 0;border-bottom:0.5px solid var(--divider);
+  cursor:pointer;transition:opacity 0.1s;
+}
+.more-item:active{opacity:0.7;}
+.more-item:last-child{border-bottom:none;}
+.mi-icon{width:20px;display:flex;align-items:center;justify-content:center;color:var(--text3);flex-shrink:0;}
+.mi-icon svg{width:16px;height:16px;}
+.mi-label{font-size:13px;font-weight:400;color:var(--text);flex:1;}
+.mi-arrow{color:var(--text3);}
+.mi-arrow svg{width:14px;height:14px;}
+.mi-danger .mi-label{color:#C05A50;}
+
+/* Overlays */
+.overlay{position:absolute;inset:0;z-index:200;background:rgba(0,0,0,0.35);opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.overlay.show{opacity:1;pointer-events:all;}
+.sheet{
+  position:absolute;bottom:0;left:0;right:0;z-index:201;
+  background:white;border-radius:16px 16px 0 0;
+  padding:14px 24px 36px;transform:translateY(100%);
+  transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);
+  max-height:70%;overflow-y:auto;
+}
+.sheet.show{transform:translateY(0);}
+.sheet-handle{width:32px;height:3px;border-radius:2px;background:rgba(0,0,0,0.06);margin:0 auto 16px;}
+.sheet-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.sheet-av{width:44px;height:44px;border-radius:50%;overflow:hidden;}
+.sheet-av img{width:100%;height:100%;object-fit:cover;}
+.sheet-name{font-size:16px;font-weight:600;color:var(--text);}
+.sheet-tier{font-size:9px;font-weight:500;color:var(--sage-text);background:var(--sage-soft);padding:2px 8px;border-radius:100px;display:inline-block;margin-top:2px;}
+.sheet-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:0.5px solid var(--divider);}
+.sheet-row:last-child{border-bottom:none;}
+.sr-label{font-size:12px;font-weight:300;color:var(--text3);}
+.sr-value{font-size:12px;font-weight:500;color:var(--text);}
+.sr-action{font-size:11px;font-weight:500;color:var(--sage-text);cursor:pointer;}
+
+.video-overlay{position:absolute;inset:0;z-index:220;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.video-overlay.show{opacity:1;pointer-events:all;}
+.video-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:rgba(255,255,255,0.6);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.video-placeholder{width:85%;aspect-ratio:16/9;background:rgba(255,255,255,0.03);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.vp-play{width:52px;height:52px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.vp-play svg{width:20px;height:20px;color:white;margin-left:1px;}
+.video-title{color:white;font-size:14px;font-weight:500;margin-top:14px;}
+.video-sub{color:rgba(255,255,255,0.35);font-size:10px;margin-top:3px;font-weight:300;}
+
+/* Inline SVG icons */
+.icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+@media(max-width:400px){body{padding:0;}.phone{width:100%;border-radius:0;height:100vh;}}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="header">
+    <div class="h-avatar" onclick="toggleSheet()">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="">
+    </div>
+    <div class="h-logo">Future</div>
+    <button class="h-bell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <div class="h-bell-dot"></div>
+    </button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- TODAY -->
+    <div class="tab-panel active" id="tab-today">
+      <div class="today-scroll">
+
+        <div class="score-block">
+          <div>
+            <span class="score-number">79</span><span class="score-max">/100</span>
+          </div>
+          <div class="score-label">Vitality Score</div>
+          <div class="score-delta">+4 since this morning</div>
+        </div>
+
+        <div class="day-scrubber">
+          <button class="day-scrub" onclick="selDay(this)">Mon</button>
+          <button class="day-scrub" onclick="selDay(this)">Tue</button>
+          <button class="day-scrub" onclick="selDay(this)">Wed</button>
+          <button class="day-scrub" onclick="selDay(this)">Thu</button>
+          <button class="day-scrub" onclick="selDay(this)">Fri</button>
+          <button class="day-scrub active" onclick="selDay(this)">Sat</button>
+          <button class="day-scrub future">Sun</button>
+        </div>
+
+        <div class="chart-wrap">
+          <svg viewBox="0 0 340 160" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--sage)" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="var(--sage)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Zone bands -->
+            <rect class="z-caution" x="0" y="0" width="340" height="20"/>
+            <rect class="z-optimal" x="0" y="20" width="340" height="72"/>
+            <rect class="z-caution" x="0" y="92" width="340" height="36"/>
+            <!-- Target rules -->
+            <line class="target-rule" x1="0" y1="20" x2="340" y2="20"/>
+            <line class="target-rule" x1="0" y1="92" x2="340" y2="92"/>
+            <text class="target-label" x="2" y="17">85</text>
+            <text class="target-label" x="2" y="89">65</text>
+            <!-- Area -->
+            <path class="c-area" d="M0,118 C20,116 35,112 52,104 C70,95 78,86 95,80 C108,75 118,78 135,68 C148,60 158,52 175,46 C190,41 200,44 215,40 C228,37 242,33 255,30 C265,28 275,32 285,34 L285,160 L0,160Z"/>
+            <!-- Line -->
+            <path class="c-line" d="M0,118 C20,116 35,112 52,104 C70,95 78,86 95,80 C108,75 118,78 135,68 C148,60 158,52 175,46 C190,41 200,44 215,40 C228,37 242,33 255,30 C265,28 275,32 285,34"/>
+            <!-- Event chips: fork, pill, walk, fork, dumbbell -->
+            <!-- Sleep end -->
+            <g class="ev-chip" transform="translate(30,108)">
+              <circle class="ev-chip-bg" r="8"/>
+              <path class="ev-chip-icon" d="M-3,-2 C-3,-4 -1,-5.5 1,-5.5 C3,-5.5 4,-4 4,-2 L4,3 L-3,3Z" stroke-width="1"/>
+            </g>
+            <!-- Breakfast -->
+            <g class="ev-chip" transform="translate(82,82)">
+              <circle class="ev-chip-bg" r="8"/>
+              <line class="ev-chip-icon" x1="0" y1="-4" x2="0" y2="4"/>
+              <line class="ev-chip-icon" x1="-3" y1="1" x2="3" y2="1"/>
+              <line class="ev-chip-icon" x1="-2" y1="-2" x2="2" y2="-2"/>
+            </g>
+            <!-- Supplements -->
+            <g class="ev-chip" transform="translate(108,74)">
+              <circle class="ev-chip-bg" r="8"/>
+              <rect class="ev-chip-icon" x="-3" y="-4" width="6" height="8" rx="1.5" fill="none"/>
+              <line class="ev-chip-icon" x1="-3" y1="0" x2="3" y2="0"/>
+            </g>
+            <!-- Walk -->
+            <g class="ev-chip" transform="translate(158,48)">
+              <circle class="ev-chip-bg" r="8"/>
+              <polyline class="ev-chip-icon" points="-3,3 -1,-1 1,1 3,-3"/>
+            </g>
+            <!-- Lunch -->
+            <g class="ev-chip" transform="translate(205,42)">
+              <circle class="ev-chip-bg" r="8"/>
+              <line class="ev-chip-icon" x1="0" y1="-4" x2="0" y2="4"/>
+              <line class="ev-chip-icon" x1="-3" y1="1" x2="3" y2="1"/>
+              <line class="ev-chip-icon" x1="-2" y1="-2" x2="2" y2="-2"/>
+            </g>
+            <!-- Workout -->
+            <g class="ev-chip" transform="translate(248,30)">
+              <circle class="ev-chip-bg" r="8"/>
+              <line class="ev-chip-icon" x1="-4" y1="0" x2="4" y2="0"/>
+              <rect class="ev-chip-icon" x="-2.5" y="-2" width="5" height="4" rx="0.5" fill="none"/>
+            </g>
+            <!-- Live dot -->
+            <circle class="live-ring" cx="285" cy="34" r="8"/>
+            <circle class="live-dot" cx="285" cy="34" r="3"/>
+            <!-- Time labels -->
+            <text class="t-label" x="0" y="154">12 AM</text>
+            <text class="t-label" x="57" y="154">4 AM</text>
+            <text class="t-label" x="114" y="154">8 AM</text>
+            <text class="t-label" x="170" y="154">12 PM</text>
+            <text class="t-label" x="227" y="154">4 PM</text>
+            <text class="t-label" x="283" y="154">8 PM</text>
+          </svg>
+        </div>
+        <div class="chart-footer">
+          <div class="chart-footer-left">Your age group avg: 71</div>
+          <div class="chart-footer-right">View insights</div>
+        </div>
+
+        <!-- Coach link — conversational -->
+        <div class="coach-link" onclick="switchTab('chat',document.querySelectorAll('.nav-item')[2])">
+          <div class="coach-link-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&crop=face" alt=""></div>
+          <div style="flex:1;">
+            <div style="font-size:12px;color:var(--text);font-weight:400;line-height:1.45;">Sleep was better last night — let's keep the screen cutoff going. Talk Thursday.</div>
+            <div style="font-size:9px;color:var(--text3);font-weight:400;margin-top:2px;">Coach Anika · 10:15 AM</div>
+          </div>
+          <div class="coach-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+
+        <!-- Today's Plan — organized by time of day -->
+        <div class="section">
+          <div class="section-head">
+            <div style="display:flex;align-items:baseline;">
+              <div class="section-title">Today's Plan</div>
+              <div class="section-sub">from Coach Anika</div>
+            </div>
+            <div class="section-link">See full week</div>
+          </div>
+
+          <!-- Coach note — conversational -->
+          <div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0 16px;">
+            <div style="width:22px;height:22px;border-radius:50%;overflow:hidden;flex-shrink:0;margin-top:1px;">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div style="font-size:12px;color:var(--text2);font-weight:300;font-style:italic;line-height:1.5;">Higher protein today — you've got active recovery and your body needs the building blocks.</div>
+          </div>
+
+          <!-- MORNING -->
+          <div style="font-size:9px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;padding:0 0 8px;">Morning</div>
+          <div class="meal-list" style="margin-bottom:16px;">
+            <div class="meal-item" onclick="showVideo('Overnight Oats Prep','Breakfast')">
+              <div class="meal-img" style="background-image:url('https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=140&h=140&fit=crop');"></div>
+              <div class="meal-info">
+                <div class="meal-time">8:00 AM · Breakfast</div>
+                <div class="meal-name">Overnight Oats with Berries</div>
+                <div class="meal-macros">380 cal  ·  28g P  ·  42g C  ·  14g F</div>
+              </div>
+              <button class="meal-check done" onclick="event.stopPropagation();toggleCheck(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+            <div class="meal-item">
+              <div style="width:52px;height:52px;border-radius:var(--radius-sm);background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              </div>
+              <div class="meal-info">
+                <div class="meal-time">8:15 AM · Supplements</div>
+                <div class="meal-name">Vitamin D, Omega-3, Magnesium</div>
+                <div class="meal-macros">Morning stack</div>
+              </div>
+              <button class="meal-check done" onclick="event.stopPropagation();toggleCheck(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+          </div>
+
+          <!-- AFTERNOON -->
+          <div style="font-size:9px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;padding:0 0 8px;">Afternoon</div>
+          <div class="meal-list" style="margin-bottom:6px;">
+            <div class="meal-item" onclick="showVideo('Chicken Wrap Assembly','Lunch')">
+              <div class="meal-img" style="background-image:url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=140&h=140&fit=crop');"></div>
+              <div class="meal-info">
+                <div class="meal-time">12:30 PM · Lunch</div>
+                <div class="meal-name">Grilled Chicken Wrap + Sweet Potato</div>
+                <div class="meal-macros">480 cal  ·  42g P  ·  38g C  ·  16g F</div>
+              </div>
+              <button class="meal-check" onclick="event.stopPropagation();toggleCheck(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+          </div>
+
+          <!-- Workout card inline -->
+          <div class="workout-card" style="margin-bottom:6px;" onclick="showVideo('Upper Body Push','Strength · 52 min')">
+            <div class="workout-card-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=300&fit=crop');">
+              <div class="workout-card-grad"></div>
+              <div class="workout-card-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+              <div class="workout-card-info">
+                <div class="workout-card-tag">1:30 PM · Strength · Week 3</div>
+                <div class="workout-card-title">Upper Body Push</div>
+                <div class="workout-card-meta">52 min · 6 exercises · High intensity</div>
+              </div>
+            </div>
+            <div class="workout-card-bottom">
+              <div class="workout-card-detail">Bench, Incline DB, OHP + 3 more</div>
+              <button class="workout-start" onclick="event.stopPropagation();">Start</button>
+            </div>
+          </div>
+
+          <div class="meal-list" style="margin-bottom:16px;">
+            <div class="meal-item">
+              <div class="meal-img" style="background-image:url('https://images.unsplash.com/photo-1553787499-6f9133860278?w=140&h=140&fit=crop');"></div>
+              <div class="meal-info">
+                <div class="meal-time">3:30 PM · Post-Workout Snack</div>
+                <div class="meal-name">Protein Shake + Banana</div>
+                <div class="meal-macros">280 cal  ·  30g P  ·  24g C  ·  6g F</div>
+              </div>
+              <button class="meal-check" onclick="event.stopPropagation();toggleCheck(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+          </div>
+
+          <!-- EVENING -->
+          <div style="font-size:9px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;padding:0 0 8px;">Evening</div>
+          <div class="meal-list" style="margin-bottom:6px;">
+            <div class="meal-item" onclick="showVideo('Teriyaki Salmon','Dinner')">
+              <div class="meal-img" style="background-image:url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=140&h=140&fit=crop');"></div>
+              <div class="meal-info">
+                <div class="meal-time">6:30 PM · Dinner</div>
+                <div class="meal-name">Teriyaki Salmon with Broccoli & Rice</div>
+                <div class="meal-macros">520 cal  ·  44g P  ·  40g C  ·  18g F</div>
+              </div>
+              <button class="meal-check" onclick="event.stopPropagation();toggleCheck(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+            <div class="meal-item">
+              <div style="width:52px;height:52px;border-radius:var(--radius-sm);background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+              </div>
+              <div class="meal-info">
+                <div class="meal-time">9:30 PM · Wind Down</div>
+                <div class="meal-name">Screens off — magnesium glycinate</div>
+                <div class="meal-macros">Evening wind-down routine</div>
+              </div>
+              <button class="meal-check" onclick="event.stopPropagation();toggleCheck(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Your Foods -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Your Foods</div>
+          </div>
+          <div class="foods-note">Coach-recommended for your biology</div>
+          <div class="foods-row">
+            <div class="food-card"><div class="food-card-img" style="background-image:url('https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=200&h=160&fit=crop');"></div><div class="food-card-name">Wild Salmon</div></div>
+            <div class="food-card"><div class="food-card-img" style="background-image:url('https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=200&h=160&fit=crop');"></div><div class="food-card-name">Grass-Fed Beef</div></div>
+            <div class="food-card"><div class="food-card-img" style="background-image:url('https://images.unsplash.com/photo-1587411768515-eeac0647deed?w=200&h=160&fit=crop');"></div><div class="food-card-name">Pastured Eggs</div></div>
+            <div class="food-card"><div class="food-card-img" style="background-image:url('https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=200&h=160&fit=crop');"></div><div class="food-card-name">Avocado</div></div>
+            <div class="food-card"><div class="food-card-img" style="background-image:url('https://images.unsplash.com/photo-1590165482129-1b8b27698780?w=200&h=160&fit=crop');"></div><div class="food-card-name">Sweet Potato</div></div>
+            <div class="food-card"><div class="food-card-img" style="background-image:url('https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=200&h=160&fit=crop');"></div><div class="food-card-name">Dark Greens</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="tab-panel" id="tab-progress">
+      <div class="progress-scroll">
+        <div class="progress-title">Progress</div>
+        <div class="rank-bar-wrap">
+          <div class="rank-label">Your age group (30–35)</div>
+          <div class="rank-bar"><div class="rank-marker" style="left:77%;"></div></div>
+          <div class="rank-labels"><span>Bottom 25%</span><span>Average</span><span>Top 10%</span></div>
+          <div class="rank-result">Top 23% for your age group</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg></div>
+            <div class="metric-info"><div class="metric-headline">Strength trending up</div><div class="metric-why">4 of 5 workouts, bench +5 lb</div></div>
+            <div class="metric-right"><div class="metric-number">88</div><div class="metric-unit">/100</div></div>
+          </div>
+          <div class="metric-trend"><svg viewBox="0 0 300 28" preserveAspectRatio="none"><path class="mt-area" d="M0,22 L43,18 L86,20 L129,14 L172,12 L215,8 L258,6 L300,4 L300,28 L0,28Z" fill="var(--sage)"/><path class="mt-line" d="M0,22 L43,18 L86,20 L129,14 L172,12 L215,8 L258,6 L300,4" stroke="var(--sage)"/></svg></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+            <div class="metric-info"><div class="metric-headline">Protein on target</div><div class="metric-why">Averaging 142g — 8g shy of goal</div></div>
+            <div class="metric-right"><div class="metric-number">91</div><div class="metric-unit">/100</div></div>
+          </div>
+          <div class="metric-trend"><svg viewBox="0 0 300 28" preserveAspectRatio="none"><path class="mt-area" d="M0,14 L43,12 L86,10 L129,12 L172,8 L215,6 L258,8 L300,4 L300,28 L0,28Z" fill="var(--amber)"/><path class="mt-line" d="M0,14 L43,12 L86,10 L129,12 L172,8 L215,6 L258,8 L300,4" stroke="var(--amber)"/></svg></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div>
+            <div class="metric-info"><div class="metric-headline">Sleep needs attention</div><div class="metric-why">6.4 hr avg — below 7.5 hr target</div></div>
+            <div class="metric-right"><div class="metric-number" style="color:var(--amber);">62</div><div class="metric-unit">/100</div></div>
+          </div>
+          <div class="metric-trend"><svg viewBox="0 0 300 28" preserveAspectRatio="none"><path class="mt-area" d="M0,8 L43,12 L86,10 L129,16 L172,18 L215,14 L258,20 L300,16 L300,28 L0,28Z" fill="var(--blue)"/><path class="mt-line" d="M0,8 L43,12 L86,10 L129,16 L172,18 L215,14 L258,20 L300,16" stroke="var(--blue)"/></svg></div>
+        </div>
+
+        <div class="coach-notes-section">
+          <div class="cn-header">
+            <div class="cn-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" alt=""></div>
+            <div class="cn-title">From Coach Anika</div>
+          </div>
+          <!-- Conversational note style -->
+          <div style="display:flex;gap:8px;padding:8px 0 12px;border-bottom:0.5px solid var(--divider);">
+            <div style="width:22px;height:22px;border-radius:50%;overflow:hidden;flex-shrink:0;margin-top:2px;">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:12px;color:var(--text);font-weight:400;line-height:1.55;">Reviewed your sleep from last night — 6.2 hrs, low deep sleep. Screen cutoff is helping but we need to look at your caffeine timing. Let's discuss Thursday.</div>
+              <div style="font-size:9px;color:var(--text3);font-weight:400;margin-top:4px;">Today, 10:15 AM</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;padding:8px 0 12px;">
+            <div style="width:22px;height:22px;border-radius:50%;overflow:hidden;flex-shrink:0;margin-top:2px;">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:12px;color:var(--text);font-weight:400;line-height:1.55;">Bench form looking solid in your last video. Try tucking your elbows about 10 degrees more to protect your shoulders as weight goes up.</div>
+              <div style="font-size:9px;color:var(--text3);font-weight:400;margin-top:4px;">April 3</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:9px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;padding:16px 0 8px;">Upcoming</div>
+        <div class="upcoming-row">
+          <div class="ur-icon" style="background:rgba(200,90,80,0.06);"><svg viewBox="0 0 24 24" fill="none" stroke="#C05A50" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="ur-info"><div class="ur-title">Comprehensive Blood Panel</div><div class="ur-date">April 18 · Quest Diagnostics</div></div>
+          <div class="ur-tag" style="background:rgba(200,90,80,0.06);color:#C05A50;">13d</div>
+        </div>
+        <div class="upcoming-row">
+          <div class="ur-icon" style="background:var(--sage-soft);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage-text)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="ur-info"><div class="ur-title">Coach Anika — Check-in</div><div class="ur-date">Thursday, April 10 · 2:00 PM</div></div>
+          <div class="ur-tag" style="background:var(--sage-soft);color:var(--sage-text);">5d</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="tab-panel" id="tab-chat">
+      <div class="chat-panel">
+        <!-- Thread list (Apple-style pinned) -->
+        <div style="padding:10px 20px 6px;border-bottom:0.5px solid var(--divider);">
+          <div style="display:flex;gap:16px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;">
+            <!-- Coach Anika — primary, with AI bubble overlay -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex-shrink:0;" class="chat-thread active" onclick="switchThread('coach')">
+              <div style="width:52px;height:52px;border-radius:50%;overflow:visible;position:relative;box-shadow:0 1px 6px rgba(0,0,0,0.08);">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" style="width:52px;height:52px;border-radius:50%;object-fit:cover;">
+                <!-- AI assistant badge -->
+                <div style="position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:2px solid white;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="var(--sage)"/><circle cx="15" cy="14" r="1" fill="var(--sage)"/></svg>
+                </div>
+              </div>
+              <div style="font-size:9px;font-weight:600;color:var(--text);max-width:56px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Coach Anika</div>
+            </div>
+            <!-- Family — Apple group style, with AI badge -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex-shrink:0;" class="chat-thread" onclick="switchThread('family')">
+              <div style="width:52px;height:52px;position:relative;overflow:visible;">
+                <div style="width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;box-shadow:0 1px 6px rgba(0,0,0,0.08);">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+                  <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+                  <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=40&h=40&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div style="position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:2px solid white;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="var(--sage)"/><circle cx="15" cy="14" r="1" fill="var(--sage)"/></svg>
+                </div>
+              </div>
+              <div style="font-size:9px;font-weight:500;color:var(--text3);">Family</div>
+            </div>
+            <!-- Running Club — icon group, with AI badge -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex-shrink:0;" class="chat-thread" onclick="switchThread('club')">
+              <div style="width:52px;height:52px;position:relative;overflow:visible;">
+                <div style="width:52px;height:52px;border-radius:50%;background:#EEF0F2;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,0.05);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M6.5 20l3-6.5 2 2 3-5.5 2 4 1 6"/></svg>
+                </div>
+                <div style="position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:2px solid white;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="var(--sage)"/><circle cx="15" cy="14" r="1" fill="var(--sage)"/></svg>
+                </div>
+              </div>
+              <div style="font-size:9px;font-weight:500;color:var(--text3);">Running Club</div>
+            </div>
+          </div>
+        </div>
+        <!-- Thread header for current thread -->
+        <div class="thread-header" id="th-coach">
+          <div class="th-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt=""></div>
+          <div class="th-info">
+            <div class="th-name">Coach Anika</div>
+            <div class="th-sub">AI assistant enabled</div>
+          </div>
+        </div>
+        <div class="thread-header" id="th-family" style="display:none;">
+          <div class="th-avatar" style="display:flex;"><div style="width:36px;height:36px;border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=30&h=30&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=30&h=30&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=30&h=30&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+            <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=30&h=30&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;">
+          </div></div>
+          <div class="th-info"><div class="th-name">Family</div><div class="th-sub">4 members</div></div>
+        </div>
+        <div class="thread-header" id="th-club" style="display:none;">
+          <div class="th-avatar" style="display:flex;"><div style="width:36px;height:36px;border-radius:50%;background:#EEF0F2;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M6.5 20l3-6.5 2 2 3-5.5 2 4 1 6"/></svg>
+          </div></div>
+          <div class="th-info"><div class="th-name">Running Club</div><div class="th-sub">6 members</div></div>
+        </div>
+        <!-- Coach thread messages -->
+        <div class="messages" id="msgs-coach">
+          <div class="msg-time">Today, 10:15 AM</div>
+          <div class="msg-label">Coach Anika</div>
+          <div class="msg msg-in">
+            <div class="msg-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" alt=""></div>
+            <div><div class="msg-bubble">Morning Marcus! Sleep was better — 7.1 hrs, 52 min deep. The screen cutoff is working. Let's keep it going and talk caffeine timing Thursday.</div></div>
+          </div>
+          <div class="msg-time">11:42 AM</div>
+          <div class="msg-label ai-label">AI Assistant</div>
+          <div class="msg msg-in ai">
+            <div class="msg-av"><div style="width:100%;height:100%;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="var(--sage)"/><circle cx="15" cy="14" r="1" fill="var(--sage)"/></svg></div></div>
+            <div>
+              <div class="msg-bubble">Your upper body session starts in 90 min. Sleep score was 82 and morning intake puts you in a strong position. Suggested pre-workout below.</div>
+              <div class="chat-rich" style="margin-top:6px;max-width:240px;">
+                <div class="chat-rich-img" style="background-image:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=200&fit=crop');"></div>
+                <div class="chat-rich-body">
+                  <div class="chat-rich-title">Chicken Wrap + Sweet Potato</div>
+                  <div class="chat-rich-meta">480 cal · 42g P · 38g C</div>
+                </div>
+              </div>
+              <div class="chat-chips" style="margin-top:6px;">
+                <button class="chat-chip">Log a different meal</button>
+                <button class="chat-chip">See today's targets</button>
+              </div>
+            </div>
+          </div>
+          <div class="msg msg-out">
+            <div class="msg-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div><div class="msg-bubble">Had the salmon bowl with rice for lunch</div></div>
+          </div>
+          <div class="msg-time" style="text-align:right;">12:34 PM</div>
+          <div class="msg-label ai-label">AI Assistant</div>
+          <div class="msg msg-in ai">
+            <div class="msg-av"><div style="width:100%;height:100%;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="var(--sage)"/><circle cx="15" cy="14" r="1" fill="var(--sage)"/></svg></div></div>
+            <div>
+              <div class="msg-bubble">Solid — ~520 cal, 38g protein. That plus breakfast puts you at 900 cal / 66g protein. You're pacing well for your 150g target.</div>
+              <div class="chat-rich" style="margin-top:6px;max-width:220px;">
+                <div class="chat-rich-body" style="padding:10px 12px;">
+                  <div class="chat-rich-title" style="font-size:11px;">Workout Summary</div>
+                  <div class="chat-rich-meta">Upper Body Push · 52 min · 6 exercises</div>
+                  <div class="chat-rich-meta" style="margin-top:4px;color:var(--sage-text);">Ready to start</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Family thread -->
+        <div class="messages" id="msgs-family" style="display:none;">
+          <div class="msg-time">Today, 9:30 AM</div>
+          <div class="msg msg-in">
+            <div class="msg-av"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div><div class="msg-bubble">Salmon again tonight? Kids loved it last time</div></div>
+          </div>
+          <div class="msg msg-out">
+            <div class="msg-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div><div class="msg-bubble">Already on my plan! I'll grab extra broccoli.</div></div>
+          </div>
+          <div class="msg-label ai-label">AI Assistant</div>
+          <div class="msg msg-in ai">
+            <div class="msg-av"><div style="width:100%;height:100%;border-radius:50%;background:var(--sage-soft);display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="var(--sage)"/><circle cx="15" cy="14" r="1" fill="var(--sage)"/></svg></div></div>
+            <div><div class="msg-bubble">Tonight's teriyaki salmon is 520 cal / 44g protein per serving. I can scale to 4 servings for the family. Want me to update the grocery list?</div></div>
+          </div>
+        </div>
+        <!-- Club thread -->
+        <div class="messages" id="msgs-club" style="display:none;">
+          <div class="msg-time">Yesterday, 6:45 PM</div>
+          <div class="msg msg-in">
+            <div class="msg-av" style="width:22px;height:22px;border-radius:50%;background:#EEF0F2;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-size:8px;font-weight:600;color:var(--text3);">JT</span></div>
+            <div><div class="msg-bubble">Saturday 7 AM, lake trail, 6 miles easy. Who's in?</div></div>
+          </div>
+          <div class="msg msg-out">
+            <div class="msg-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div><div class="msg-bubble">I'm in. I'll bring water bottles.</div></div>
+          </div>
+          <div class="msg-label ai-label">AI Assistant</div>
+          <div class="msg msg-in ai">
+            <div class="msg-av"><div style="width:100%;height:100%;border-radius:50%;background:var(--sage-soft);display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="var(--sage)"/><circle cx="15" cy="14" r="1" fill="var(--sage)"/></svg></div></div>
+            <div><div class="msg-bubble">A 6-mile easy run fits your zone 2 cardio goal this week. Based on yesterday's recovery, your body is ready. I'd suggest eating 90 min before.</div></div>
+          </div>
+        </div>
+        <!-- Add coach/AI bar -->
+        <div id="add-bar" style="display:flex;align-items:center;gap:6px;padding:4px 16px 0;flex-shrink:0;">
+          <button onclick="this.style.opacity=this.style.opacity==='0.4'?'1':'0.4'" style="display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;border:1px solid var(--divider);background:var(--bg);font-size:9px;font-weight:500;color:var(--text2);cursor:pointer;font-family:inherit;transition:all 0.15s;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Coach
+          </button>
+          <button onclick="this.style.opacity=this.style.opacity==='0.4'?'1':'0.4'" style="display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;border:1px solid var(--sage-border);background:var(--sage-soft);font-size:9px;font-weight:500;color:var(--sage-text);cursor:pointer;font-family:inherit;transition:all 0.15s;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="4" y="8" width="16" height="12" rx="2"/></svg>
+            AI Assistant
+          </button>
+        </div>
+        <div class="chat-input-bar">
+          <input class="chat-input" placeholder="Message your coach..." />
+          <button class="chat-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROTOCOL -->
+    <div class="tab-panel" id="tab-program">
+      <div class="program-scroll">
+        <div class="program-title">Your Program</div>
+
+        <div class="program-item">
+          <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+          <div class="program-info"><div class="program-name">Nutrition</div><div class="program-desc">Meals, macros, weekly targets</div></div>
+          <div class="program-tag" style="background:var(--sage-soft);color:var(--sage-text);">Active</div>
+          <div class="program-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+        <div class="program-item">
+          <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg></div>
+          <div class="program-info"><div class="program-name">Fitness</div><div class="program-desc">Workouts, schedule, progression</div></div>
+          <div class="program-tag" style="background:var(--sage-soft);color:var(--sage-text);">Active</div>
+          <div class="program-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+        <div class="program-item">
+          <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="12" x2="21" y2="12"/></svg></div>
+          <div class="program-info"><div class="program-name">Supplements</div><div class="program-desc">Vitamin D, Omega-3, Magnesium + more</div></div>
+          <div class="program-tag" style="background:var(--sage-soft);color:var(--sage-text);">Active</div>
+          <div class="program-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+
+        <div class="program-divider">Expand your program</div>
+
+        <div class="program-item program-locked">
+          <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div>
+          <div class="program-info"><div class="program-name">Sleep</div><div class="program-desc">Circadian rhythm & recovery</div></div>
+          <div class="program-tag" style="background:var(--bg2);color:var(--text3);">+ Add</div>
+          <div class="program-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+        <div class="program-item program-locked">
+          <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+          <div class="program-info"><div class="program-name">Peptides</div><div class="program-desc">BPC-157, GHK-Cu & more</div></div>
+          <div class="program-tag" style="background:var(--bg2);color:var(--text3);">+ Add</div>
+          <div class="program-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+        <div class="program-item program-locked">
+          <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div class="program-info"><div class="program-name">Stress & Recovery</div><div class="program-desc">HRV, breathwork, cold exposure</div></div>
+          <div class="program-tag" style="background:var(--bg2);color:var(--text3);">+ Add</div>
+          <div class="program-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+        <div class="program-item program-locked">
+          <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div class="program-info"><div class="program-name">Labs Schedule</div><div class="program-desc">Quarterly panels, DEXA, hormones</div></div>
+          <div class="program-tag" style="background:var(--bg2);color:var(--text3);">+ Add</div>
+          <div class="program-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MORE -->
+    <div class="tab-panel" id="tab-more">
+      <div class="more-scroll">
+        <div class="more-title">Settings</div>
+        <div class="more-item" onclick="toggleSheet()"><div class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="mi-label">Profile</div><div class="mi-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        <div class="more-item"><div class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><div class="mi-label">Notifications</div><div class="mi-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        <div class="more-item"><div class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg></div><div class="mi-label">Connected Devices</div><div class="mi-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        <div class="more-item"><div class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div><div class="mi-label">Refer a Friend</div><div class="mi-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        <div class="more-item"><div class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div class="mi-label">Data & Privacy</div><div class="mi-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        <div class="more-item"><div class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="mi-label">Help & FAQ</div><div class="mi-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        <div class="more-item mi-danger"><div class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></div><div class="mi-label">Log Out</div><div class="mi-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        <div style="text-align:center;padding:20px 0;font-size:10px;color:var(--text3);font-weight:300;">Future v2.1.0</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('today',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('progress',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Progress</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('chat',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>Chat</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('program',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 8v2a4 4 0 004 4h6a4 4 0 004-4V8"/></svg>
+      <span>Program</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('more',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>More</span>
+    </button>
+  </div>
+
+  <!-- Profile Sheet -->
+  <div class="overlay" id="overlay" onclick="toggleSheet()"></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face" alt=""></div>
+      <div><div class="sheet-name">Marcus Kim</div><div class="sheet-tier">Pro Member</div></div>
+    </div>
+    <div class="sheet-row"><div class="sr-label">Email</div><div class="sr-value">marcus.kim@gmail.com</div></div>
+    <div class="sheet-row"><div class="sr-label">Age</div><div class="sr-value">32</div></div>
+    <div class="sheet-row"><div class="sr-label">Coach</div><div style="display:flex;align-items:center;gap:8px;"><div class="sr-value">Anika Rao</div><div class="sr-action">Swap</div></div></div>
+    <div class="sheet-row"><div class="sr-label">Connected</div><div class="sr-value">Apple Watch, Oura</div></div>
+    <div class="sheet-row"><div class="sr-label">Membership</div><div style="display:flex;align-items:center;gap:8px;"><div class="sr-value">Pro — $149/mo</div><div class="sr-action">Manage</div></div></div>
+  </div>
+
+  <!-- Video Overlay -->
+  <div class="video-overlay" id="vidOverlay">
+    <button class="video-close" onclick="closeVideo()">&#x2715;</button>
+    <div class="video-placeholder"><div class="vp-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
+    <div class="video-title" id="vidTitle"></div>
+    <div class="video-sub" id="vidSub"></div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(t,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  btn.classList.add('active');
+}
+function selDay(b){
+  document.querySelectorAll('.day-scrub').forEach(d=>d.classList.remove('active'));
+  b.classList.add('active');
+}
+function toggleSheet(){
+  const o=document.getElementById('overlay'),s=document.getElementById('sheet');
+  if(s.classList.contains('show')){o.classList.remove('show');s.classList.remove('show');}
+  else{o.classList.add('show');s.classList.add('show');}
+}
+function toggleCheck(btn){
+  btn.classList.toggle('done');
+}
+function showVideo(t,s){
+  document.getElementById('vidTitle').textContent=t;
+  document.getElementById('vidSub').textContent=s;
+  document.getElementById('vidOverlay').classList.add('show');
+}
+function closeVideo(){document.getElementById('vidOverlay').classList.remove('show');}
+function switchThread(t){
+  // Hide all thread headers and messages
+  document.querySelectorAll('[id^="th-"]').forEach(h=>h.style.display='none');
+  document.querySelectorAll('[id^="msgs-"]').forEach(m=>m.style.display='none');
+  // Show selected
+  var th=document.getElementById('th-'+t);
+  var msgs=document.getElementById('msgs-'+t);
+  if(th)th.style.display='flex';
+  if(msgs)msgs.style.display='flex';
+  // Update active state on thread avatars
+  document.querySelectorAll('.chat-thread').forEach(c=>c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
